@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find C:UsersabdodderiDownloadsez-kloudlenzez-kloudlenz -name *.java -not -path */.git/*)",
+      "Bash(find C:UsersabdodderiDownloadsez-kloudlenzez-kloudlenz/kloudlenzui/src -name *.jsx -o -name *.js)",
+      "Bash(find C:UsersabdodderiDownloadsez-kloudlenzez-kloudlenz/kloudlenz/src/main/java -name *.java -type f)",
+      "Bash(find C:UsersabdodderiDownloadsez-kloudlenzez-kloudlenz -not -path */.git/* -not -path */.idea/* -not -path */node_modules/* -not -path */__pycache__/* -type f)",
+      "Bash(find C:UsersabdodderiDownloadsez-kloudlenzez-kloudlenz/kloudlenzui/src -type f \\\\\\(-name *.jsx -o -name *.js \\\\\\))",
+      "Bash(find c:Workspacegitez-kloudlenzkloudlenzsrcmainjava -name *.java -type f)",
+      "Bash(find C:UsersabdodderiDownloadsez-kloudlenzez-kloudlenzkloudlenzuisrc -name *.jsx -o -name *.js -type f)",
+      "Bash(find c:Workspacegitez-kloudlenzkloudlenzuisrc -name *.jsx -o -name *.js -type f)",
+      "Read(//c/Workspace/git//**)",
+      "Read(//c/Workspace//**)",
+      "Read(//c/Workspace/git/crm-internal/**)",
+      "Read(//c/Users/abdodderi/Downloads/crm-internal/**)",
+      "Read(//c/Users/abdodderi/Downloads//**)"
+    ],
+    "additionalDirectories": [
+      "C:\\Workspace\\git\\crm-internal\\src\\main\\java\\com\\crm\\dto",
+      "C:\\Workspace\\git\\crm-internal\\src\\main\\java\\com\\crm\\service",
+      "C:\\Workspace\\git\\crm-internal\\src\\main\\java\\com\\crm\\controller",
+      "C:\\Workspace\\git\\crm-internal\\src\\main\\java\\com\\crm\\security",
+      "C:\\Workspace\\git\\crm-internal\\src\\main\\resources"
+    ]
+  }
+}

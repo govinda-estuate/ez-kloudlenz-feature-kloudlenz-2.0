@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&display=swap');
+
+html {
+  font-size: 100%;
+  /* Resetting to standard scale */
+}
+
+:root {
+  /* Estuate Corporate Palette */
+
+  /* Backgrounds (Light Theme Base) */
+  --bg-midnight: #FFFFFF;
+  /* Main Background - Was Dark, now White */
+  --bg-slate: #F4F6F8;
+  /* Secondary Background - Light Grey */
+  --bg-slate-darker: #1A1F2C;
+  /* Contrast Background - Dark Navy (Estuate Footer/Hero color) */
+
+  /* Primary Accents */
+  --accent-mint: #2ECC71;
+  /* Keep functional success color */
+  --accent-mint-glow: transparent;
+  --accent-indigo: #C41230;
+  /* PRIMARY BRAND COLOR (Estuate Red) */
+  --color-btn-hover: #272727;
+  /* Estuate Dark Grey for Hover */
+  --accent-indigo-glow: rgba(196, 18, 48, 0.1);
+
+  /* Text */
+  --text-primary: #333333;
+  /* Dark Grey for readability on white */
+  --text-secondary: #666666;
+  /* Medium Grey for body */
+  --text-muted: #999999;
+  /* Light Grey */
+  --text-inverse: #FFFFFF;
+  /* White text for dark backgrounds (red buttons, navies) */
+
+  /* Typography */
+  --font-heading: 'Outfit', sans-serif;
+  /* Clean, professional, similar to Founders Grotesk */
+  --font-body: 'Outfit', sans-serif;
+
+  /* Borders & Surfaces */
+  --border-glass: #E2E8F0;
+  /* Standard solid border */
+  --bg-glass: #FFFFFF;
+  /* Solid white, no more glass */
+  --glass-blur: none;
+  /* Remove blur */
+
+  /* Radius Tokens - SHARP CORNERS */
+  /* Radius Tokens - Updated to match Estuate Website Cards */
+  --radius-card: 12px;
+  --radius-panel: 12px;
+  --radius-pill: 50px;
+  /* Even pills become rectangles */
+  --radius-item: 4px;
+
+  /* Shadows - Estuate Website Style (Soft Lift) */
+  --shadow-card: 0px 10px 30px -5px rgba(0, 0, 0, 0.08);
+  --shadow-card-hover: 0px 20px 40px -5px rgba(0, 0, 0, 0.12);
+  --shadow-diffused: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-neon-mint: none;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--bg-midnight);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.brand-font {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Redefine Glass Panel to Corporate Card */
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: none;
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-diffused);
+}
+
+/* Scrollbar Customization - Corporate Style */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F1F1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C1C1C1;
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A8A8A8;
+}
+
+/* Global Input Override for Estuate Style (Matched to estuate.com/contact) */
+input,
+select,
+textarea {
+  border-radius: 2px !important;
+}
+
+.MuiOutlinedInput-root {
+  border-radius: 2px !important;
+  background-color: rgba(219, 219, 220, 0.21) !important;
+  font-size: 15px !important;
+  height: 40px !important;
+  padding-left: 10px !important;
+  /* Ensure space for icon or text */
+  padding-right: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  /* Vertically center icon and input */
+  gap: 10px;
+  /* Space between icon and text */
+}
+
+/* Fix Icon Alignment */
+.MuiInputAdornment-root {
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--accent-indigo) !important;
+  /* Enforce Estuate Red for icons */
+}
+
+.MuiSvgIcon-root {
+  font-size: 18px !important;
+  /* Consistent icon size */
+}
+
+/* Input Text Styling */
+.MuiOutlinedInput-input {
+  padding: 0 !important;
+  /* Remove individual padding, rely on Root flex alignment */
+  height: 100% !important;
+  box-sizing: border-box !important;
+  color: var(--text-primary) !important;
+  font-weight: 500;
+  display: flex !important;
+  align-items: center !important;
+  }
+
+/* Fix for Select Dropdowns */
+.MuiSelect-select {
+  display: flex !important;
+  align-items: center !important;
+  padding-right: 24px !important;
+  /* Make room for arrow icon */
+  height: 100% !important;
+  line-height: 1.5 !important;
+  background: transparent !important;
+}
+
+/* Adjust Label Position for 40px Height */
+.MuiInputLabel-outlined {
+  transform: translate(14px, 9px) scale(1);
+  /* Move label up to center in 40px box */
+  font-size: 0.9rem;
+}
+
+.MuiInputLabel-outlined.MuiInputLabel-shrink {
+  transform: translate(14px, -7px) scale(0.75);
+  /* Move label to top notch when focused */
+  background: white;
+  /* Ensure label legible over border */
+  padding: 0 4px;
+  color: var(--accent-indigo) !important;
+}
+
+.MuiOutlinedInput-notchedOutline {
+  border-color: #cccccc !important;
+  border-width: 1px !important;
+  top: -5px;
+  /* Adjust notch alignment */
+}
+
+.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: var(--accent-indigo) !important;
+}
+
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--accent-indigo) !important;
+  border-width: 1px !important;
+  box-shadow: 0 0 0 1px rgba(196, 18, 48, 0.1);
+}
+
+/* Highlight Color */
+::selection {
+  background-color: rgba(196, 18, 48, 0.2);
+  color: inherit;
+}
+
+/* Estuate Special Card Style (Pixel Perfect Replica) */
+.estuate-card {
+  background-color: #F7F7F7 !important;
+  /* Extracted from site */
+  border-radius: 10px !important;
+  /* Extracted from site */
+  border: 1px solid rgba(204, 204, 204, 0.52) !important;
+  /* Extracted from site */
+  transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+  /* Exact timing */
+  box-shadow: none !important;
+  /* Initial state */
+}
+
+.estuate-card:hover {
+  background-color: #FFFFFF !important;
+  /* Force White on Hover */
+  transform: translateY(-3px) !important;
+  border-color: rgba(204, 204, 204, 0.52) !important;
+  box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Enforce White Background for Tables */
+.MuiTableBody-root,
+.MuiTableHead-root {
+  background-color: #FFFFFF !important;
+}
+
+/* Global Dropdown Item Hover (Estuate Style) */
+.MuiMenuItem-root:hover {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Attention Shaking Animation (Estuate Style) */
+@keyframes shake-attention {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+  20%, 40%, 60%, 80% { transform: translateX(2px); }
+}
+
+.animate-shake {
+  animation: shake-attention 2.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite !important;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}

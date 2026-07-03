@@ -1,0 +1,11 @@
+# In the redis service, keep:
+volumes:
+  - C:/tmp/redis_data:/data
+
+# And make sure the volumes section is properly defined:
+redis_data:
+  driver: local
+  driver_opts:
+    type: none
+    o: bind
+    device: ./docker/redis/data

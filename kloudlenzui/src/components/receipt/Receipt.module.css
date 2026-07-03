@@ -1,0 +1,82 @@
+.LoginTextReceipt {
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.Receipt_headerPage {
+    /* background-color: #282c34;
+    min-height: 10vh;
+    display: flex;
+    flex-direction: column;
+    
+    align-items: center;
+    justify-content: center;
+    font-size: calc(10px + 2vmin);
+    color: white; */
+    width: 1280px;
+    height: 91px;
+    box-shadow: 0 2px 4px 0 #888888;
+    background-color: var(--white);
+  }
+  .Thank_you_for_your_p {
+    width: 300px;
+    height: 10px;
+    font-family: WorkSans;
+    font-size: 12px;
+    font-weight: normal;
+    font-style: normal;
+    font-stretch: normal;
+    line-height: normal;
+    letter-spacing: normal;
+    color: #000000;
+  }
+
+.Login_contentPage_Receipt {
+    /* background:#175094; */
+    background-color: var(--white);
+    /* min-height: 90vh; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: #0f6b2b;
+    font-size: calc(20px + 2vmin);
+    color: white;
+  }
+  .Login_loginPage_receipt{
+    /* box-shadow: 2px 2px 7px 7px #888888; */
+    z-index: 5000;
+    background:white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* justify-content: center; */
+    font-size: 0.9rem;
+    border: solid 1px #979797;
+    color: black;
+    position: relative;
+    top: 80px;
+    height: 270px;
+    width: 420px;
+  }
+  .viewdashboard{
+  width: 181px;
+  height: 40px;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px 0 var(--black-50);
+  background-color: var(--light-navy);
+  }
+  .Order_Number {
+    /* width: 106px;
+    height: 18px;
+    font-family: WorkSans;
+    
+    font-weight: normal;
+    font-style: normal;
+    font-stretch: normal;
+    line-height: normal;
+    letter-spacing: normal;
+    color: #000000; */
+    font-size: 15px;
+  }

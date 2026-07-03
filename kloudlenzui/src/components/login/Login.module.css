@@ -1,0 +1,80 @@
+.LoginText {
+    text-align: center;
+    background: linear-gradient(135deg, #175094, #4ac0f2);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.Login_contentPage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.Login_loginPage {
+    backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.6s ease, box-shadow 0.6s ease;
+    position: relative;
+    top: 50px;
+    width: 400px;
+    height: 380px;
+    animation: slideFade 1.2s ease forwards;
+    opacity: 0;
+}
+
+.Login_loginPage:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes slideFade {
+    0% {
+        transform: translateY(50px) scale(0.95);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.MuiOutlinedInput-root {
+    transition: all 0.4s ease;
+}
+
+.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+    border-color: #4ac0f2;
+}
+
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-color: #175094;
+    box-shadow: 0 0 5px #4ac0f2;
+}
+
+.MuiButton-root {
+    transition: all 0.4s ease;
+    border-radius: 50px;
+}
+
+.MuiButton-root:hover {
+    background: #4ac0f2 !important;
+    box-shadow: 0 0 20px #4ac0f2;
+    transform: translateY(-2px);
+}
+
+.MuiButton-root:active {
+    transform: scale(0.97);
+    box-shadow: 0 0 10px #3974bb;
+}

@@ -1,0 +1,117 @@
+.LoginSignup {
+    display: flex;
+    height: 100vh;
+    background: linear-gradient(135deg, #175094, #4ac0f2);
+    overflow: hidden;
+    position: relative;
+    animation: bgMove 10s ease infinite alternate;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+.Rectangle {
+    width: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-right: 2px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-left: 40px;
+    color: #fff;
+}
+
+.KloudlenzLogo {
+    width: 180px; 
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.KloudlenzLogo:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.7));
+}
+
+.RectangleText p {
+    margin: 10px 0;
+    font-size: 1.2rem;
+    color: #f3f7fb;
+    line-height: 1.6;
+}
+
+.Login_login_signup {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+
+    /* Glossy white transparent glass effect */
+    backdrop-filter: blur(30px);
+    background: rgba(255, 255, 255, 0.4); /* More solid white transparent */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 25px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+
+    /* No floating animation */
+    animation: slideFade 1s ease forwards;
+    opacity: 0;
+    color: #333; /* Darker text for contrast */
+}
+
+@keyframes slideFade {
+    0% {
+        transform: translateY(50px) scale(0.95);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.SignupButton {
+    margin-top: 20px;
+    width: 80%;
+    background: linear-gradient(135deg, #61a8ff, #4ac0f2);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 0;
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    transition: all 0.4s ease;
+}
+
+.SignupButton:hover {
+    background: linear-gradient(135deg, #4ac0f2, #61a8ff);
+    box-shadow: 0 0 20px rgba(97, 168, 255, 0.6);
+    transform: translateY(-2px) scale(1.03);
+}
+
+.SignupButton:active {
+    transform: scale(0.97);
+    box-shadow: 0 0 15px rgba(97, 168, 255, 0.8);
+}
+
+.LoginLink {
+    margin-top: 15px;
+    font-size: 0.95rem;
+    color: #333;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.LoginLink:hover {
+    color: #175094;
+    text-decoration: underline;
+}

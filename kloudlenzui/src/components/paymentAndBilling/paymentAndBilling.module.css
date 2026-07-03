@@ -1,0 +1,91 @@
+.ReviewKart_headerPage 
+{
+    height: 91px;
+    box-shadow: 0 2px 4px 0 #888888;
+    background-color: var(--white);
+  }
+  .BaseProduct_Box{
+    z-index: 5000;
+    background:white;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.9rem;
+    border: solid 1px #979797;
+    border-color: #0954ae;
+    position: relative;
+    height: 744px;
+    width: 30%;
+    margin-right: 5%
+    
+  }
+  ::placeholder {
+    color: red;
+    font-size: 11px;
+    padding: 1%;
+ }
+
+ 
+  .OrderSummary_Box{
+    z-index: 5000;
+    background:white;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.9rem;
+    border: solid 1px #979797;
+    border-color: #0954ae;
+    position: relative;
+    height: 11%;
+    width: 20%;
+    }
+ 
+  .AddOns_Box{
+    z-index: 5000;
+    background:white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.9rem;
+    border: solid 1px #979797;
+    border-color: #0954ae;
+    position: relative;
+    height: 209px;
+    width: 30%;
+    margin-bottom: 64px;
+  }
+  
+  .Rectangle {
+    width: 30%;
+    margin-left: 9%;
+    margin-right:7%;
+    height: 753px;
+    border: solid 1px #0954ae;
+    background-color: var(--white);
+  }
+
+    .input[type=text] {
+      width: 96%;
+      padding: 13px 6px;
+      height: 30px;
+    display: inline-block;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+  }
+  .Expiration::placeholder {
+    color: red;
+   opacity: 0.5 !important;
+   font-size: 11px;
+    padding: 1%;
+
+  }
+  .Continue_Button{
+    z-index: 5000;
+    background:white;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.9rem;
+    position: relative;
+    top: 245px;
+    height: 29px;
+    width: 9%;
+    left: -15%;
+  }

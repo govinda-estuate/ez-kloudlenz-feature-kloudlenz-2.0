@@ -1,0 +1,168 @@
+.at-risk-customers-list {
+  overflow-x: auto;
+}
+
+.customers-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.customers-table thead {
+  background-color: #f5f5f5;
+}
+
+.customers-table th {
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #555;
+  border-bottom: 2px solid #ddd;
+}
+
+.customers-table tbody tr {
+  border-bottom: 1px solid #eee;
+  transition: background-color 0.2s;
+}
+
+.customers-table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.customers-table tbody tr.risk-level-critical {
+  border-left: 3px solid #d32f2f;
+}
+
+.customers-table tbody tr.risk-level-high {
+  border-left: 3px solid #ff9800;
+}
+
+.customers-table td {
+  padding: 12px;
+  vertical-align: middle;
+}
+
+.customer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.customer-info strong {
+  color: #333;
+}
+
+.customer-info small {
+  color: #888;
+  font-size: 12px;
+}
+
+.risk-score-cell {
+  display: flex;
+  align-items: center;
+}
+
+.risk-score-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-weight: bold;
+  color: white;
+  min-width: 50px;
+  text-align: center;
+}
+
+.risk-score-badge.low {
+  background-color: #4CAF50;
+}
+
+.risk-score-badge.medium {
+  background-color: #ffc107;
+  color: #333;
+}
+
+.risk-score-badge.high {
+  background-color: #ff9800;
+}
+
+.risk-score-badge.critical {
+  background-color: #d32f2f;
+}
+
+.risk-factors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.risk-factor-tag {
+  display: inline-block;
+  padding: 3px 8px;
+  background-color: #e3f2fd;
+  color: #1976d2;
+  border-radius: 3px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.no-factors {
+  color: #999;
+}
+
+.revenue-value {
+  color: #2e7d32;
+  font-size: 15px;
+}
+
+.days-renewal {
+  color: #666;
+  font-weight: 500;
+}
+
+.days-renewal.urgent {
+  color: #d32f2f;
+  font-weight: bold;
+}
+
+.last-analyzed {
+  color: #888;
+}
+
+.view-details-btn {
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background-color 0.2s;
+}
+
+.view-details-btn:hover {
+  background-color: #0b7dda;
+}
+
+.no-customers {
+  text-align: center;
+  padding: 30px;
+  color: #666;
+  font-size: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .customers-table {
+    font-size: 12px;
+  }
+
+  .customers-table th,
+  .customers-table td {
+    padding: 8px;
+  }
+
+  .risk-factor-tag {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+}

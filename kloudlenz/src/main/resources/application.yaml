@@ -1,0 +1,194 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: demo
+  datasource:
+    url: jdbc:mysql://mysql:3306/kloudlenz?createDatabaseIfNotExist=true
+    username: root
+    password: root1234
+  jpa:
+    hibernate:
+      ddl-auto: update
+  data:
+    redis:
+      host: redis
+      port: 6379
+      timeout: 10000ms
+      database: 0
+      jedis:
+        pool:
+          max-active: 20
+          max-wait: -1ms
+          max-idle: 10
+          min-idle: 5
+    #  autoconfigure:
+    #    exclude: io.github.resilience4j.springboot3.fallback.autoconfigure.FallbackConfigurationOnMissingBean
+management:
+  endpoint:
+    health:
+      show-details: always
+  health:
+    circuitbreakers:
+      enabled: true
+    ratelimiters:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http:
+          server:
+            requests: true
+  tracing:
+    sampling:
+      probability: 1.0
+
+# Zuora API configuration
+zuora:
+  base-url: https://rest.apisandbox.zuora.com
+  clientId: b4608030-da4a-43e3-8615-5618356f8269
+  clientSecret: f=3uoVl9ENT5Sb98+nMw7LGjMtLdnSVa=b6VCg0VV
+  oauth-token: /oauth/token
+  createAccount: /v1/accounts
+  retrieveAccount: /v1/accounts
+  Subscription: /v1/orders
+  productCatalog: /v1/catalog/products
+  currentPlan: /v1/subscriptions/accounts
+  subscriptionDetails: /v1/subscriptions
+  payment: /v1/transactions/payments/accounts
+  paymentMethods: /v1/payment-methods
+  retrievePaymentMethods: /v1/accounts
+  createPayment: /v1/payments
+  paymentGateways: /v1/payment-gateways
+  invoices: /v1/transactions/invoices/accounts
+  billRun: /v1/bill-runs
+  query: /v1/action/query
+  createRefund: /refunds/unapply
+  retrieveRefunds: /v1/refunds
+  invoiceFiles: /v1/invoices/{invoiceId}/files
+  invoicePdf: /v1/files/{fileId}
+  api:
+    base-path: /api/v1/zuora
+
+# Maxio API configuration
+maxio:
+  api:
+    base-url: https://estuate2-sandbox.chargify.com
+    key: M0AqZW2KgMo3q0LzO8Pkdvo6MOuQJyY0YlS3TkY8k
+    password: :x
+    customerAccount: /customers.json
+    accountDetails: /customers/{id}.json
+    customer-endpoint: /customers/{id}.json
+    subscription-endpoint: /customers/{id}/subscriptions.json
+    products-endpoint: /products.json
+    transaction-endpoint: /transactions.json
+    invoice-endpoint: /invoices.json
+    download-invoice-endpoint: /invoices/{invoiceId}.pdf
+    create-invoice-endpoint: /subscriptions/{id}/invoices.json
+    createRefund: /invoices/{invoiceId}/refunds.json
+    retrieveInvoice: /invoices/{invoiceId}/events.json
+    payment-profile-endpoint: /payment_profiles.json
+    payment-endpoint: /invoices/payments.json
+    create-subscription-endpoint: /subscriptions.json
+    update-subscription-endpoint: /subscriptions/{id}.json
+    cancel-subscription-endpoint: /subscriptions/{id}.json
+    account-endpoint: /customers.json
+    base-path: /api/v1/maxio
+
+# OAuth Token Cache Configuration
+oauth:
+  token:
+    cache:
+      ttl: 55
+      key:
+        prefix:
+          zuora_oauth_token: clientId=
+
+# Churn Prediction Configuration
+churn:
+  prediction:
+    enabled: true
+    analysis:
+      schedule:
+        cron: "0 0 2 * * ?" # Run daily at 2 AM
+      batch-size: 100
+    notifications:
+      enabled: true
+      critical-risk-threshold: 80
+      high-risk-threshold: 60
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.zuora: DEBUG
+    org.springframework.data.redis: DEBUG
+    com.lenz.kloud.service.churn: DEBUG
+
+
+app:
+  resilience:
+    retry-instance-name: zuora-retry
+    rate-limiter-instance-name: global-rate-limiter
+    circuit-breaker-instance-name: zuora-circuit
+
+
+# CRM Internal Service Configuration
+crm:
+  service:
+    url: ${CRM_SERVICE_URL:http://localhost:8080}
+    key: ${CONTACT_SERVICE_KEY:web-contact-service-key-2024}
+
+# Resilience4j
+resilience4j:
+  retry:
+    configs:
+      default:
+        max-attempts: 3
+        wait-duration: 500ms
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2
+        retry-exceptions:
+          - com.lenz.kloud.exception.RetryableApiException
+        ignore-exceptions:
+          - org.springframework.web.reactive.function.client.WebClientResponseException
+
+    instances:
+      zuora-retry:
+        base-config: default
+        max-attempts: 3
+        wait-duration: 500ms
+
+  ratelimiter:
+    configs:
+      default:
+        limit-for-period: 10
+        # refresh-period: 1s
+        timeout-duration: 0s
+    instances:
+      global-rate-limiter:
+        base-config: default
+        limit-for-period: 10
+        # refresh-period: 1s
+
+  circuitbreaker:
+    configs:
+      default:
+        register-health-indicator: true
+        sliding-window-size: 10
+        sliding-window-type: count_based
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 2
+        automatic-transition-from-open-to-half-open-enabled: true
+    instances:
+      zuora-circuit:
+        base-config: default
+        failure-rate-threshold: 50
+        minimum-number-of-calls: 5
